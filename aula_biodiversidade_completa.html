@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodiversidade — Aulas 04, 05 e 06</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-escuro: #1a4731;
+    --verde: #2d7a4f;
+    --verde-claro: #4caf82;
+    --verde-suave: #c8ead8;
+    --verde-muito-suave: #edf7f1;
+    --azul: #1565c0;
+    --azul-claro: #e3f0ff;
+    --roxo: #6a0dad;
+    --roxo-claro: #f0e6ff;
+    --laranja: #e65c00;
+    --laranja-claro: #fff3e0;
+    --vermelho: #c0392b;
+    --vermelho-claro: #fdecea;
+    --amarelo: #f9a825;
+    --amarelo-claro: #fff8e1;
+    --cinza-texto: #2c3e50;
+    --cinza-claro: #f4f6f4;
+    --borda: #d0e8d8;
+    --sombra: 0 4px 24px rgba(29,71,48,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f4f0;
+    color: var(--cinza-texto);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--verde-escuro);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav .logo {
+    font-family: 'Lora', serif;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-right: 1.5rem;
+    padding: 1rem 0;
+    letter-spacing: 0.02em;
+  }
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 1rem 0.9rem;
+    white-space: nowrap;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  nav a:hover { color: #fff; background: rgba(255,255,255,0.07); border-bottom-color: var(--verde-claro); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-escuro) 0%, #2d6a4f 55%, #52b788 100%);
+    color: #fff;
+    padding: 4rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.7rem;
+  }
+  .hero p { font-size: 1.1rem; opacity: 0.85; max-width: 650px; margin: 0 auto 1.5rem; }
+  .hero .badges { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 0.3rem 0.9rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  /* MAIN LAYOUT */
+  main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* SECTION HEADERS */
+  .aula-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3.5rem 0 1.8rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--borda);
+  }
+  .aula-num {
+    background: var(--verde-escuro);
+    color: #fff;
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .aula-header h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--verde-escuro);
+  }
+  .aula-header p { font-size: 0.9rem; color: #666; margin-top: 0.15rem; }
+
+  h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.35rem;
+    color: var(--verde-escuro);
+    margin: 2.2rem 0 0.9rem;
+  }
+  h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--verde);
+    margin: 1.4rem 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  p { margin-bottom: 0.9rem; }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.6rem 1.8rem;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borda);
+    margin-bottom: 1.5rem;
+  }
+  .card-green { border-left: 5px solid var(--verde); }
+  .card-blue  { border-left: 5px solid var(--azul); }
+  .card-purple{ border-left: 5px solid var(--roxo); }
+  .card-orange{ border-left: 5px solid var(--laranja); }
+  .card-red   { border-left: 5px solid var(--vermelho); }
+  .card-yellow{ border-left: 5px solid var(--amarelo); }
+
+  /* DESTAQUE BOX */
+  .destaque {
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    margin: 1.1rem 0;
+    font-size: 0.95rem;
+  }
+  .destaque-verde  { background: var(--verde-muito-suave); border: 1px solid var(--verde-suave); }
+  .destaque-azul   { background: var(--azul-claro); border: 1px solid #90caf9; }
+  .destaque-roxo   { background: var(--roxo-claro); border: 1px solid #ce93d8; }
+  .destaque-laranja{ background: var(--laranja-claro); border: 1px solid #ffcc80; }
+  .destaque-vermelho{background: var(--vermelho-claro); border: 1px solid #ef9a9a; }
+  .destaque-amarelo{ background: var(--amarelo-claro); border: 1px solid #ffe082; }
+
+  .destaque strong { font-weight: 700; }
+  .destaque .icon { font-size: 1.3rem; margin-right: 0.5rem; }
+
+  /* ANALOGY BOX */
+  .analogia {
+    background: #fffde7;
+    border: 2px dashed #f9a825;
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    margin: 1.2rem 0;
+    font-size: 0.93rem;
+  }
+  .analogia::before { content: '💡 Analogia: '; font-weight: 700; color: var(--laranja); }
+
+  /* NOTA PPT */
+  .nota-ppt {
+    background: #e8f4fd;
+    border-left: 4px solid #2196f3;
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+    color: #1565c0;
+  }
+  .nota-ppt::before { content: '📌 Conteúdo extra (não estava no PPT): '; font-weight: 700; }
+
+  /* GRID 2 COL */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1rem 0; }
+  @media(max-width: 650px){ .grid2 { grid-template-columns: 1fr; } }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  @media(max-width: 700px){ .grid3 { grid-template-columns: 1fr; } }
+
+  /* MINI CARD */
+  .mini-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--borda);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .mini-card .emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+  .mini-card h5 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--verde-escuro); }
+  .mini-card p { font-size: 0.82rem; margin: 0; color: #555; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+  th { background: var(--verde-escuro); color: #fff; padding: 0.7rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: 0.6rem 1rem; border-bottom: 1px solid #e0e0e0; }
+  tr:nth-child(even) td { background: var(--cinza-claro); }
+  tr:hover td { background: var(--verde-muito-suave); }
+
+  /* SVG DIAGRAMS */
+  .diagram-container {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borda);
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .diagram-container h4 {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: var(--verde-escuro);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* QUIZ */
+  .quiz { background: var(--verde-escuro); color: #fff; border-radius: 16px; padding: 1.8rem; margin: 2rem 0; }
+  .quiz h3 { color: #a8d8be; margin-top: 0; font-size: 1.1rem; }
+  .quiz-item { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 1rem 1.2rem; margin: 0.7rem 0; cursor: pointer; transition: background 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+  .quiz-item:hover { background: rgba(255,255,255,0.15); }
+  .quiz-item.correct { background: rgba(76,175,130,0.3); border-color: var(--verde-claro); }
+  .quiz-item.wrong   { background: rgba(192,57,43,0.3); border-color: #e57373; }
+  .quiz-question { font-weight: 600; margin-bottom: 0.6rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.4rem; }
+  .quiz-opt { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 0.5rem 0.9rem; cursor: pointer; font-size: 0.9rem; transition: all 0.2s; }
+  .quiz-opt:hover { background: rgba(255,255,255,0.18); }
+  .quiz-opt.correct-ans { background: rgba(76,175,130,0.4); border-color: #4caf82; }
+  .quiz-opt.wrong-ans   { background: rgba(192,57,43,0.4); border-color: #ef5350; }
+  .quiz-feedback { margin-top: 0.7rem; font-size: 0.85rem; padding: 0.5rem 0.8rem; border-radius: 6px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(76,175,130,0.25); }
+  .quiz-feedback.nok{ background: rgba(192,57,43,0.25); }
+
+  /* GLOSSÁRIO */
+  .glossario { background: #fff; border-radius: 12px; border: 1px solid var(--borda); padding: 1.2rem 1.5rem; margin: 1rem 0; }
+  .glossario dt { font-weight: 700; color: var(--verde-escuro); margin-top: 0.7rem; }
+  .glossario dd { margin-left: 1rem; font-size: 0.9rem; color: #444; margin-bottom: 0.3rem; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2.5rem; margin: 1rem 0; }
+  .timeline::before { content: ''; position: absolute; left: 0.9rem; top: 0; bottom: 0; width: 2px; background: var(--verde-suave); }
+  .tl-item { position: relative; margin-bottom: 1.3rem; }
+  .tl-dot { position: absolute; left: -2.1rem; top: 0.35rem; width: 14px; height: 14px; border-radius: 50%; background: var(--verde); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--verde); }
+  .tl-item h5 { font-weight: 700; color: var(--verde-escuro); margin-bottom: 0.2rem; }
+  .tl-item p { font-size: 0.88rem; color: #555; margin: 0; }
+
+  /* CLADE TREE */
+  .clade-tree { font-family: 'DM Mono', monospace; font-size: 0.82rem; line-height: 1.8; background: var(--verde-muito-suave); border-radius: 10px; padding: 1rem 1.5rem; border: 1px solid var(--verde-suave); overflow-x: auto; }
+
+  /* SEPARADOR */
+  .sep { height: 3px; background: linear-gradient(90deg, var(--verde-claro), transparent); border-radius: 2px; margin: 2.5rem 0; }
+
+  /* RESUMO FINAL */
+  .resumo-final { background: linear-gradient(135deg, var(--verde-escuro) 0%, #1b6b45 100%); color: #fff; border-radius: 20px; padding: 2.2rem; margin: 3rem 0 1rem; }
+  .resumo-final h2 { font-family: 'Lora', serif; margin-bottom: 1.2rem; color: #a8d8be; }
+  .resumo-item { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.9rem; }
+  .resumo-num { background: rgba(255,255,255,0.15); color: #fff; font-weight: 700; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+  .resumo-item p { font-size: 0.9rem; margin: 0; opacity: 0.92; }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🌿 Biodiversidade</div>
+  <a href="#aula04">Aula 04 – Ciclos</a>
+  <a href="#haplonte">Haplonte</a>
+  <a href="#diplonte">Diplonte</a>
+  <a href="#diplobionte">Diplobionte</a>
+  <a href="#aula05">Aula 05 – Archaeplastida</a>
+  <a href="#endossimbiose">Endossimbiose</a>
+  <a href="#grupos">Grupos</a>
+  <a href="#aula06">Aula 06 – Agrupamentos</a>
+  <a href="#arvore">Árvore</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="hero">
+  <h1>Biodiversidade — Aulas 04, 05 e 06</h1>
+  <p>Ciclos Reprodutivos · Reino Archaeplastida · Agrupamentos das Plantas Verdes</p>
+  <div class="badges">
+    <span class="badge">📖 2º ano do EM</span>
+    <span class="badge">🌱 Biologia</span>
+    <span class="badge">🔬 Professoras: Vânia e Croti</span>
+    <span class="badge">⏱️ Leitura completa</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ================================================================
+     AULA 04 — CICLOS REPRODUTIVOS
+     ================================================================ -->
+<div id="aula04" class="aula-header fade-in">
+  <div class="aula-num">04</div>
+  <div>
+    <h2>Ciclos Reprodutivos</h2>
+    <p>Como os seres vivos alternam entre fase haploide e diploide ao longo do ciclo de vida</p>
+  </div>
+</div>
+
+<div class="card fade-in">
+  <h3>🧬 O Ponto de Partida: Mitose e Meiose</h3>
+  <p>Para entender os ciclos reprodutivos, você precisa ter clara a diferença entre <strong>mitose</strong> e <strong>meiose</strong>. Elas são o motor de todos os ciclos!</p>
+
+  <div class="grid2">
+    <div style="background:#edf7f1;border-radius:10px;padding:1rem 1.2rem;border:1px solid #c8ead8;">
+      <h4 style="color:#2d7a4f;margin-top:0;">⚡ Mitose</h4>
+      <ul style="padding-left:1.2rem;font-size:0.9rem;">
+        <li>Produz <strong>2 células-filhas</strong> idênticas</li>
+        <li>Mesma quantidade de cromossomos</li>
+        <li>Haploide (n) → 2 haploides (n)</li>
+        <li>Diploide (2n) → 2 diploides (2n)</li>
+        <li>Função: crescimento e regeneração</li>
+      </ul>
+    </div>
+    <div style="background:#fff3e0;border-radius:10px;padding:1rem 1.2rem;border:1px solid #ffcc80;">
+      <h4 style="color:#e65c00;margin-top:0;">🌀 Meiose</h4>
+      <ul style="padding-left:1.2rem;font-size:0.9rem;">
+        <li>Produz <strong>4 células-filhas</strong> diferentes</li>
+        <li>Metade dos cromossomos</li>
+        <li>Sempre diploide (2n) → 4 haploides (n)</li>
+        <li>Gera variabilidade genética</li>
+        <li>Função: reprodução sexual</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="nota-ppt">
+    No PPT, mitose e meiose são mencionadas como base para compreender os ciclos. Recapitular isso é fundamental antes de seguir em frente.
+  </div>
+
+  <div class="analogia">
+    Pense em mitose como uma fotocopiadora — produz cópias idênticas. A meiose é como embaralhar cartas e distribuir metades — cada resultado é único e tem metade das cartas.
+  </div>
+</div>
+
+<!-- DIAGRAMA COMPARATIVO MITOSE VS MEIOSE -->
+<div class="diagram-container fade-in">
+  <h4>Diagrama: Mitose × Meiose (simplificado com 4 cromossomos)</h4>
+  <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;display:block;margin:0 auto;">
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#555"/></marker>
+      <marker id="arr-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2d7a4f"/></marker>
+      <marker id="arr-o" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e65c00"/></marker>
+    </defs>
+    <!-- MITOSE -->
+    <text x="200" y="22" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="16" fill="#2d7a4f">MITOSE</text>
+    <!-- Célula inicial -->
+    <ellipse cx="60" cy="110" rx="42" ry="55" fill="#c8ead8" stroke="#2d7a4f" stroke-width="2"/>
+    <text x="60" y="97" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#1a4731">2n = 4</text>
+    <!-- 4 cromossomos -->
+    <rect x="46" y="103" width="5" height="20" rx="2" fill="#2d6a4f"/><rect x="54" y="103" width="5" height="20" rx="2" fill="#52b788"/>
+    <rect x="64" y="103" width="5" height="20" rx="2" fill="#2d6a4f"/><rect x="72" y="103" width="5" height="20" rx="2" fill="#52b788"/>
+    <text x="60" y="145" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">Célula-mãe (2n)</text>
+    <!-- seta -->
+    <text x="118" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f" font-weight="700">MITOSE</text>
+    <line x1="108" y1="112" x2="148" y2="112" stroke="#2d7a4f" stroke-width="2" marker-end="url(#arr-g)"/>
+    <!-- Célula 1 -->
+    <ellipse cx="195" cy="80" rx="38" ry="50" fill="#c8ead8" stroke="#2d7a4f" stroke-width="2"/>
+    <text x="195" y="68" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#1a4731">2n = 4</text>
+    <rect x="181" y="74" width="4" height="17" rx="2" fill="#2d6a4f"/><rect x="188" y="74" width="4" height="17" rx="2" fill="#52b788"/>
+    <rect x="197" y="74" width="4" height="17" rx="2" fill="#2d6a4f"/><rect x="204" y="74" width="4" height="17" rx="2" fill="#52b788"/>
+    <text x="195" y="116" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">Idêntica (2n)</text>
+    <!-- Célula 2 -->
+    <ellipse cx="195" cy="168" rx="38" ry="50" fill="#c8ead8" stroke="#2d7a4f" stroke-width="2"/>
+    <text x="195" y="156" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#1a4731">2n = 4</text>
+    <rect x="181" y="162" width="4" height="17" rx="2" fill="#2d6a4f"/><rect x="188" y="162" width="4" height="17" rx="2" fill="#52b788"/>
+    <rect x="197" y="162" width="4" height="17" rx="2" fill="#2d6a4f"/><rect x="204" y="162" width="4" height="17" rx="2" fill="#52b788"/>
+    <text x="195" y="205" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">Idêntica (2n)</text>
+    <!-- divisor -->
+    <line x1="260" y1="30" x2="260" y2="240" stroke="#ddd" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+    <!-- MEIOSE -->
+    <text x="580" y="22" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="16" fill="#e65c00">MEIOSE</text>
+    <!-- Célula inicial -->
+    <ellipse cx="310" cy="110" rx="42" ry="55" fill="#ffe8d6" stroke="#e65c00" stroke-width="2"/>
+    <text x="310" y="97" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#c0392b">2n = 4</text>
+    <rect x="296" y="103" width="5" height="20" rx="2" fill="#c0392b"/><rect x="304" y="103" width="5" height="20" rx="2" fill="#e57373"/>
+    <rect x="314" y="103" width="5" height="20" rx="2" fill="#c0392b"/><rect x="322" y="103" width="5" height="20" rx="2" fill="#e57373"/>
+    <text x="310" y="145" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">Célula-mãe (2n)</text>
+    <!-- seta meiose I -->
+    <text x="366" y="99" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#e65c00" font-weight="700">Meiose I</text>
+    <line x1="358" y1="106" x2="398" y2="85" stroke="#e65c00" stroke-width="2" marker-end="url(#arr-o)"/>
+    <line x1="358" y1="118" x2="398" y2="138" stroke="#e65c00" stroke-width="2" marker-end="url(#arr-o)"/>
+    <!-- 2 células intermediárias -->
+    <ellipse cx="432" cy="78" rx="28" ry="38" fill="#ffe8d6" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="432" y="67" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#c0392b">n = 2</text>
+    <rect x="423" y="73" width="4" height="14" rx="2" fill="#c0392b"/><rect x="430" y="73" width="4" height="14" rx="2" fill="#e57373"/>
+    <ellipse cx="432" cy="155" rx="28" ry="38" fill="#ffe8d6" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="432" y="144" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#c0392b">n = 2</text>
+    <rect x="423" y="150" width="4" height="14" rx="2" fill="#c0392b"/><rect x="430" y="150" width="4" height="14" rx="2" fill="#e57373"/>
+    <!-- seta meiose II -->
+    <text x="488" y="60" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#e65c00" font-weight="700">Meiose II</text>
+    <line x1="462" y1="68" x2="502" y2="55" stroke="#e65c00" stroke-width="1.5" marker-end="url(#arr-o)"/>
+    <line x1="462" y1="88" x2="502" y2="102" stroke="#e65c00" stroke-width="1.5" marker-end="url(#arr-o)"/>
+    <line x1="462" y1="145" x2="502" y2="132" stroke="#e65c00" stroke-width="1.5" marker-end="url(#arr-o)"/>
+    <line x1="462" y1="165" x2="502" y2="180" stroke="#e65c00" stroke-width="1.5" marker-end="url(#arr-o)"/>
+    <!-- 4 células finais -->
+    <ellipse cx="535" cy="48" rx="24" ry="32" fill="#fdecea" stroke="#e57373" stroke-width="1.5"/>
+    <text x="535" y="39" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c0392b">n = 2</text>
+    <rect x="529" y="44" width="4" height="12" rx="2" fill="#c0392b"/>
+    <ellipse cx="535" cy="110" rx="24" ry="32" fill="#fdecea" stroke="#e57373" stroke-width="1.5"/>
+    <text x="535" y="101" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c0392b">n = 2</text>
+    <rect x="530" y="107" width="4" height="12" rx="2" fill="#e57373"/>
+    <ellipse cx="535" cy="172" rx="24" ry="32" fill="#fdecea" stroke="#e57373" stroke-width="1.5"/>
+    <text x="535" y="163" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c0392b">n = 2</text>
+    <rect x="530" y="169" width="4" height="12" rx="2" fill="#c0392b"/>
+    <ellipse cx="535" cy="230" rx="24" ry="32" fill="#fdecea" stroke="#e57373" stroke-width="1.5"/>
+    <text x="535" y="221" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c0392b">n = 2</text>
+    <rect x="529" y="227" width="4" height="12" rx="2" fill="#e57373"/>
+    <text x="535" y="250" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">4 gametas (n)</text>
+    <!-- Label resultado -->
+    <text x="680" y="100" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#c0392b" font-weight="700">✓ 4 células haploides (n)</text>
+    <text x="680" y="118" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#c0392b">✓ Geneticamente diferentes</text>
+    <text x="200" y="245" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f" font-weight="700">✓ 2 células diploides (2n) idênticas</text>
+  </svg>
+</div>
+
+<!-- CONCEITO DE CICLOS -->
+<div class="card card-green fade-in">
+  <h3>🔄 O que é um Ciclo Reprodutivo?</h3>
+  <p>Todo ser vivo com reprodução sexual passa por um ciclo que inclui:</p>
+  <div class="grid3">
+    <div class="mini-card">
+      <div class="emoji">🥚</div>
+      <h5>Fecundação</h5>
+      <p>União de gametas (n + n → 2n). Acontece sempre!</p>
+    </div>
+    <div class="mini-card">
+      <div class="emoji">🔬</div>
+      <h5>Meiose</h5>
+      <p>Redução cromossômica (2n → n). O momento crucial!</p>
+    </div>
+    <div class="mini-card">
+      <div class="emoji">📍</div>
+      <h5>Onde ocorre a meiose?</h5>
+      <p>É isso que define o tipo de ciclo!</p>
+    </div>
+  </div>
+  <div class="destaque destaque-verde">
+    <span class="icon">🎯</span>
+    <strong>A grande pergunta de todo ciclo:</strong> a meiose acontece logo depois da fecundação, antes, ou no meio do ciclo?
+  </div>
+</div>
+
+<!-- HAPLONTE -->
+<div id="haplonte"></div>
+<div class="card card-blue fade-in">
+  <h3>1️⃣ Ciclo Haplobionte Haplôntico (Haplonte)</h3>
+  <p><strong>Haplobionte</strong> = existe apenas uma fase multicelular. <strong>Haplôntico</strong> = essa fase é haploide (n).</p>
+  <div class="destaque destaque-azul">
+    <strong>🔑 Regra de ouro:</strong> O organismo vive a maior parte da vida como <strong>haploide (n)</strong>. O zigoto é o único momento diploide, e a meiose acontece logo depois da fecundação — por isso é chamada de <strong>meiose zigótica</strong>.
+  </div>
+  <div class="analogia">
+    Imagine que você é solteiro(a) a vida toda (fase haploide) e só junta com alguém para fazer um filho (zigoto 2n), mas esse "casamento" dura apenas um segundo — logo se separa (meiose zigótica) e você volta a viver sozinho!
+  </div>
+  <p><strong>Exemplos:</strong> Protozoários, algumas algas e a maioria dos fungos.</p>
+</div>
+
+<div class="diagram-container fade-in">
+  <h4>Diagrama: Ciclo Haplobionte Haplôntico</h4>
+  <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+    <defs>
+      <marker id="a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1565c0"/></marker>
+      <marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c0392b"/></marker>
+      <marker id="a3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2d7a4f"/></marker>
+    </defs>
+    <!-- Círculo central grande -->
+    <!-- Zigoto (2n) - topo -->
+    <ellipse cx="350" cy="60" rx="60" ry="35" fill="#fdecea" stroke="#c0392b" stroke-width="2.5"/>
+    <text x="350" y="55" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" fill="#c0392b">Zigoto</text>
+    <text x="350" y="73" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#c0392b">(2n)</text>
+    <rect x="335" y="35" width="30" height="10" rx="2" fill="#c0392b" opacity="0.3"/>
+
+    <!-- SETA: Zigoto → Meiose zigótica → Organismo haploide -->
+    <path d="M 380 78 Q 500 130 460 210" stroke="#c0392b" stroke-width="2.5" fill="none" marker-end="url(#a2)"/>
+    <rect x="430" y="128" width="105" height="36" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="483" y="142" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#c0392b">Meiose</text>
+    <text x="483" y="157" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#c0392b">zigótica</text>
+
+    <!-- Organismo haploide (n) - direita-baixo -->
+    <ellipse cx="350" cy="250" rx="75" ry="42" fill="#e3f0ff" stroke="#1565c0" stroke-width="2.5"/>
+    <text x="350" y="242" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" fill="#1565c0">Organismo</text>
+    <text x="350" y="258" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#1565c0">haploide (n)</text>
+
+    <!-- SETA: Organismo haploide → Mitose → Gametas -->
+    <path d="M 275 250 Q 140 230 160 155" stroke="#2d7a4f" stroke-width="2.5" fill="none" marker-end="url(#a3)"/>
+    <rect x="130" y="187" width="72" height="36" rx="8" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="166" y="202" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#2d7a4f">Mitose</text>
+    <text x="166" y="217" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f">↓ gametas</text>
+
+    <!-- Gametas (n) - esquerda -->
+    <ellipse cx="190" cy="110" rx="55" ry="35" fill="#edf7f1" stroke="#2d7a4f" stroke-width="2.5"/>
+    <text x="190" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="13" fill="#2d7a4f">Gametas</text>
+    <text x="190" y="122" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#2d7a4f">(n)</text>
+
+    <!-- SETA: Gametas → Fecundação → Zigoto -->
+    <path d="M 235 85 Q 280 45 292 55" stroke="#1565c0" stroke-width="2.5" fill="none" marker-end="url(#a1)"/>
+    <rect x="235" y="55" width="85" height="30" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="1.5"/>
+    <text x="278" y="73" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#1565c0">Fecundação</text>
+
+    <!-- Labels de fase -->
+    <rect x="10" y="235" width="130" height="24" rx="6" fill="#1565c0"/>
+    <text x="75" y="251" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#fff" font-weight="700">⬤ Fase haploide (n) dominante</text>
+    <rect x="10" y="265" width="130" height="24" rx="6" fill="#c0392b"/>
+    <text x="75" y="281" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#fff" font-weight="700">⬤ Zigoto (2n) breve</text>
+
+    <!-- Exemplos -->
+    <text x="530" y="250" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#555">Exemplos:</text>
+    <text x="530" y="265" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#555">• Protozoários</text>
+    <text x="530" y="280" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#555">• Algumas algas</text>
+    <text x="530" y="295" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#555">• Maioria dos fungos</text>
+  </svg>
+</div>
+
+<!-- DIPLONTE -->
+<div id="diplonte"></div>
+<div class="card card-orange fade-in">
+  <h3>2️⃣ Ciclo Haplobionte Diplonte (Diplôntico)</h3>
+  <p><strong>Haplobionte</strong> = apenas uma fase multicelular. <strong>Diplonte</strong> = essa fase é diploide (2n).</p>
+  <div class="destaque destaque-laranja">
+    <strong>🔑 Regra de ouro:</strong> O organismo vive quase toda a vida como <strong>diploide (2n)</strong>. A meiose acontece para produzir gametas (por isso é chamada de <strong>meiose gamética</strong>). Os gametas existem brevemente como fase haploide.
+  </div>
+  <div class="analogia">
+    É como NÓS, humanos! Passamos a vida toda como diploides (2n). A meiose só acontece nas gônadas (ovários e testículos), produzindo gametas haploides que duram pouco tempo. Depois vem a fecundação e volta ao 2n.
+  </div>
+  <p><strong>Exemplos:</strong> Animais (incluindo humanos!), algumas algas e alguns protozoários.</p>
+
+  <div class="nota-ppt">
+    Atenção: no PPT, esse ciclo aparece com o diagrama idêntico ao Haplôntico — isso parece um erro de impressão/extração. A diferença fundamental é <strong>onde está o organismo multicelular</strong>: haploide (haplonte) ou diploide (diplonte).
+  </div>
+</div>
+
+<div class="diagram-container fade-in">
+  <h4>Diagrama: Ciclo Haplobionte Diplonte — Exemplos: animais e humanos</h4>
+  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;">
+    <defs>
+      <marker id="b1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#e65c00"/></marker>
+      <marker id="b2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c0392b"/></marker>
+      <marker id="b3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2d7a4f"/></marker>
+    </defs>
+
+    <!-- Organismo diploide — GRANDE, dominante -->
+    <ellipse cx="350" cy="155" rx="100" ry="60" fill="#fff3e0" stroke="#e65c00" stroke-width="3"/>
+    <text x="350" y="147" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#e65c00">Organismo</text>
+    <text x="350" y="165" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#e65c00">diploide (2n)</text>
+    <text x="350" y="181" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#888">↑ FASE DOMINANTE ↑</text>
+
+    <!-- Zigoto (2n) - topo -->
+    <ellipse cx="350" cy="40" rx="58" ry="28" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="350" y="36" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#c0392b">Zigoto (2n)</text>
+    <text x="350" y="52" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#c0392b">origem do organismo</text>
+
+    <!-- Seta Zigoto → Organismo (Mitose) -->
+    <line x1="350" y1="68" x2="350" y2="95" stroke="#c0392b" stroke-width="2" marker-end="url(#b2)"/>
+    <text x="370" y="82" font-family="DM Sans,sans-serif" font-size="10" fill="#c0392b" font-weight="700">Mitose</text>
+
+    <!-- Gametas (n) - esquerda -->
+    <ellipse cx="130" cy="250" rx="55" ry="32" fill="#edf7f1" stroke="#2d7a4f" stroke-width="2"/>
+    <text x="130" y="245" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#2d7a4f">Gametas (n)</text>
+    <text x="130" y="261" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f">♀ ovócito / ♂ esperm.</text>
+
+    <!-- Seta Organismo → Gametas (Meiose gamética) -->
+    <path d="M 265 195 Q 190 220 185 240" stroke="#e65c00" stroke-width="2" fill="none" marker-end="url(#b1)"/>
+    <rect x="155" y="203" width="95" height="32" rx="7" fill="#fff3e0" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="202" y="217" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="10" fill="#e65c00">Meiose</text>
+    <text x="202" y="229" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#e65c00">gamética</text>
+
+    <!-- Seta Gametas → Fecundação → Zigoto -->
+    <path d="M 185 250 Q 250 265 295 55" stroke="#2d7a4f" stroke-width="2" fill="none" marker-end="url(#b3)"/>
+    <rect x="210" y="255" width="78" height="28" rx="7" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="250" y="273" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="10" fill="#2d7a4f">Fecundação</text>
+
+    <!-- Legenda -->
+    <rect x="490" y="90" width="20" height="10" rx="3" fill="#fff3e0" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="516" y="101" font-family="DM Sans,sans-serif" font-size="10" fill="#555">Fase diploide (2n)</text>
+    <rect x="490" y="112" width="20" height="10" rx="3" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="516" y="123" font-family="DM Sans,sans-serif" font-size="10" fill="#555">Fase haploide (n)</text>
+    <text x="560" y="165" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#666">Exemplos: animais,</text>
+    <text x="560" y="180" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#666">algumas algas e</text>
+    <text x="560" y="195" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#666">alguns protozoários</text>
+  </svg>
+</div>
+
+<!-- DIPLOBIONTE -->
+<div id="diplobionte"></div>
+<div class="card card-purple fade-in">
+  <h3>3️⃣ Ciclo Diplobionte (Haplôntico-Diplôntico) — "Alternância de Gerações"</h3>
+  <p>Este é o ciclo mais complexo e mais importante para entender as plantas!</p>
+  <div class="destaque destaque-roxo">
+    <strong>🔑 Regra de ouro:</strong> Existem <strong>DUAS fases multicelulares</strong> — uma diploide (<strong>esporófito</strong>) e uma haploide (<strong>gametófito</strong>). A meiose é <strong>espórica</strong> (produz esporos, não gametas). As duas fases se alternam — por isso se chama "alternância de gerações".
+  </div>
+  <div class="analogia">
+    É como se você tivesse dois irmãos gêmeos que se revezam no papel: o Esporófito (2n) vai ao trabalho produzir esporos, e o Gametófito (n) fica em casa produzindo gametas. Eles se precisam mutuamente para o ciclo continuar!
+  </div>
+  <p><strong>Exemplos:</strong> Plantas, algumas algas e alguns fungos.</p>
+  <p>Esse ciclo pode ser:</p>
+  <div class="grid2">
+    <div class="destaque destaque-roxo">
+      <strong>Isomórfico:</strong> os dois organismos (esporófito e gametófito) têm aparência semelhante. Ex.: algumas algas verdes.
+    </div>
+    <div class="destaque destaque-verde">
+      <strong>Heteromórfico:</strong> os dois organismos têm aparências BEM diferentes. Ex.: todas as plantas terrestres! (um é minúsculo, o outro é grande).
+    </div>
+  </div>
+</div>
+
+<div class="diagram-container fade-in">
+  <h4>Diagrama: Ciclo Diplobionte — Alternância de Gerações</h4>
+  <svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto;">
+    <defs>
+      <marker id="c1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#6a0dad"/></marker>
+      <marker id="c2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c0392b"/></marker>
+      <marker id="c3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2d7a4f"/></marker>
+      <marker id="c4" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#1565c0"/></marker>
+    </defs>
+
+    <!-- ESPORÓFITO (2n) - grande, lado esquerdo -->
+    <ellipse cx="165" cy="165" rx="120" ry="80" fill="#f0e6ff" stroke="#6a0dad" stroke-width="3"/>
+    <text x="165" y="148" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="15" fill="#6a0dad">Esporófito</text>
+    <text x="165" y="167" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#6a0dad">diploide (2n)</text>
+    <text x="165" y="183" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#999">gera esporos</text>
+    <!-- Ícone de planta -->
+    <text x="165" y="210" text-anchor="middle" font-size="22">🌿</text>
+
+    <!-- Seta: Esporófito → (Meiose espórica) → Esporos -->
+    <path d="M 283 140 Q 370 100 405 115" stroke="#6a0dad" stroke-width="2.5" fill="none" marker-end="url(#c1)"/>
+    <rect x="295" y="97" width="95" height="36" rx="8" fill="#f0e6ff" stroke="#6a0dad" stroke-width="1.5"/>
+    <text x="343" y="112" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#6a0dad">Meiose</text>
+    <text x="343" y="126" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#6a0dad">espórica (2n→n)</text>
+
+    <!-- Esporos (n) - topo direito -->
+    <ellipse cx="470" cy="90" rx="55" ry="35" fill="#e3f0ff" stroke="#1565c0" stroke-width="2"/>
+    <text x="470" y="85" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#1565c0">Esporos (n)</text>
+    <text x="470" y="100" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#1565c0">haploides</text>
+
+    <!-- Seta: Esporos → Mitose → Gametófito -->
+    <path d="M 500 115 Q 560 140 585 165" stroke="#1565c0" stroke-width="2.5" fill="none" marker-end="url(#c4)"/>
+    <rect x="510" y="128" width="72" height="28" rx="8" fill="#e3f0ff" stroke="#1565c0" stroke-width="1.5"/>
+    <text x="546" y="148" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#1565c0">Mitose</text>
+
+    <!-- GAMETÓFITO (n) - grande, lado direito -->
+    <ellipse cx="620" cy="230" rx="110" ry="75" fill="#edf7f1" stroke="#2d7a4f" stroke-width="3"/>
+    <text x="620" y="213" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="15" fill="#2d7a4f">Gametófito</text>
+    <text x="620" y="232" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="#2d7a4f">haploide (n)</text>
+    <text x="620" y="249" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#999">gera gametas</text>
+    <text x="620" y="274" text-anchor="middle" font-size="20">🌱</text>
+
+    <!-- Seta: Gametófito → Mitose → Gametas -->
+    <path d="M 520 270 Q 440 300 415 305" stroke="#2d7a4f" stroke-width="2.5" fill="none" marker-end="url(#c3)"/>
+    <rect x="440" y="280" width="72" height="28" rx="8" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="476" y="299" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#2d7a4f">Mitose</text>
+
+    <!-- Gametas (n) - baixo meio -->
+    <ellipse cx="360" cy="320" rx="55" ry="32" fill="#edf7f1" stroke="#2d7a4f" stroke-width="2"/>
+    <text x="360" y="315" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="12" fill="#2d7a4f">Gametas (n)</text>
+    <text x="360" y="331" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f">♀ ♂</text>
+
+    <!-- Seta: Gametas → Fecundação → Zigoto -->
+    <path d="M 308 307 Q 245 290 215 255" stroke="#c0392b" stroke-width="2.5" fill="none" marker-end="url(#c2)"/>
+    <rect x="218" y="282" width="90" height="28" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="263" y="300" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#c0392b">Fecundação</text>
+
+    <!-- Zigoto (2n) -->
+    <ellipse cx="145" cy="285" rx="55" ry="28" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>
+    <text x="145" y="280" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" fill="#c0392b">Zigoto (2n)</text>
+    <text x="145" y="295" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#c0392b">origem do esporófito</text>
+
+    <!-- Seta Zigoto → Esporófito -->
+    <path d="M 148 257 Q 152 225 155 200" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#c2)"/>
+    <text x="170" y="230" font-family="DM Sans,sans-serif" font-size="9" fill="#c0392b">Mitose</text>
+
+    <!-- Legenda -->
+    <rect x="10" y="15" width="130" height="20" rx="5" fill="#f0e6ff" stroke="#6a0dad" stroke-width="1.5"/>
+    <text x="75" y="29" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#6a0dad" font-weight="700">Fase diploide (2n)</text>
+    <rect x="10" y="42" width="130" height="20" rx="5" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="75" y="56" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f" font-weight="700">Fase haploide (n)</text>
+    <text x="75" y="80" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#555">⬆ Duas fases multicelulares!</text>
+  </svg>
+</div>
+
+<!-- ESPORÓFITO E GAMETÓFITO -->
+<div class="card card-purple fade-in">
+  <h3>🌿 Esporófito vs Gametófito — Entendendo de vez!</h3>
+  <div class="grid2">
+    <div style="background:#f0e6ff;border-radius:12px;padding:1.2rem;border:1px solid #ce93d8;">
+      <h4 style="color:#6a0dad;margin-top:0;">🌳 ESPORÓFITO (2n)</h4>
+      <ul style="padding-left:1.1rem;font-size:0.9rem;">
+        <li><strong>Esporófito</strong> = "planta que faz esporos"</li>
+        <li>É <strong>diploide (2n)</strong></li>
+        <li>Sofre <strong>meiose espórica</strong></li>
+        <li>Produz <strong>esporos</strong> (n)</li>
+        <li>Nas plantas terrestres, é a fase dominante (é a "planta" que você vê!)</li>
+      </ul>
+    </div>
+    <div style="background:#edf7f1;border-radius:12px;padding:1.2rem;border:1px solid #c8ead8;">
+      <h4 style="color:#2d7a4f;margin-top:0;">🌱 GAMETÓFITO (n)</h4>
+      <ul style="padding-left:1.1rem;font-size:0.9rem;">
+        <li><strong>Gametófito</strong> = "planta que faz gametas"</li>
+        <li>É <strong>haploide (n)</strong></li>
+        <li>Sofre <strong>mitose</strong> para gerar gametas</li>
+        <li>Produz <strong>gametas</strong> (n)</li>
+        <li>Nas briófitas, é o dominante (o musgo verde que você vê!)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="analogia">
+    Pense em "Esporo"fito = Especialista em Esporos. "Gameto"fito = Especialista em Gametas. Simples assim!
+  </div>
+</div>
+
+<!-- TABELA COMPARATIVA DOS CICLOS -->
+<div class="card fade-in">
+  <h3>📊 Tabela Comparativa dos Três Ciclos</h3>
+  <div style="overflow-x:auto;">
+    <table>
+      <tr>
+        <th>Característica</th>
+        <th>Haplobionte Haplôntico</th>
+        <th>Haplobionte Diplonte</th>
+        <th>Diplobionte</th>
+      </tr>
+      <tr>
+        <td><strong>Fases multicelulares</strong></td>
+        <td>1 (haploide)</td>
+        <td>1 (diploide)</td>
+        <td>2 (haploide E diploide)</td>
+      </tr>
+      <tr>
+        <td><strong>Fase dominante</strong></td>
+        <td>Haploide (n)</td>
+        <td>Diploide (2n)</td>
+        <td>Varia (hetero ou iso)</td>
+      </tr>
+      <tr>
+        <td><strong>Tipo de meiose</strong></td>
+        <td>Meiose zigótica</td>
+        <td>Meiose gamética</td>
+        <td>Meiose espórica</td>
+      </tr>
+      <tr>
+        <td><strong>Quando ocorre a meiose?</strong></td>
+        <td>Logo após a fecundação</td>
+        <td>Para formar gametas</td>
+        <td>Para formar esporos</td>
+      </tr>
+      <tr>
+        <td><strong>Exemplos</strong></td>
+        <td>Fungos, alguns protozoários, algumas algas</td>
+        <td>Animais, alguns protozoários</td>
+        <td>Plantas, algumas algas</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ================================================================
+     AULA 05 — ARCHAEPLASTIDA
+     ================================================================ -->
+<div id="aula05" class="aula-header fade-in">
+  <div class="aula-num">05</div>
+  <div>
+    <h2>Reino Archaeplastida</h2>
+    <p>O grupo que inclui algas, plantas terrestres e a história incrível da endossimbiose</p>
+  </div>
+</div>
+
+<div class="card card-green fade-in">
+  <h3>🌍 O que é o Archaeplastida?</h3>
+  <p><strong>Archaeplastida</strong> (ou <em>Primoplantae</em>) é um grande <strong>grupo monofilético</strong> de eucariontes fotossintetizantes. Mas o que isso significa?</p>
+  <div class="grid2">
+    <div class="destaque destaque-verde">
+      <strong>Grupo monofilético</strong> = todos descendem de um <strong>único ancestral comum</strong>. É como uma família com o mesmo avô!
+    </div>
+    <div class="destaque destaque-azul">
+      <strong>Eucariontes</strong> = têm célula com núcleo definido (carioteca). Diferente de bactérias e arqueias.
+    </div>
+  </div>
+  <p>O grupo inclui quatro subgrupos principais:</p>
+  <div class="grid2">
+    <div class="mini-card" style="text-align:left;">
+      <div style="font-size:1.5rem;margin-bottom:0.3rem;">🔵</div>
+      <h5>Algas Glaucófitas</h5>
+      <p>~25 espécies. As mais primitivas do grupo. Vivem em água doce.</p>
+    </div>
+    <div class="mini-card" style="text-align:left;">
+      <div style="font-size:1.5rem;margin-bottom:0.3rem;">🔴</div>
+      <h5>Algas Vermelhas (Rodofíceas)</h5>
+      <p>~6.000 espécies. Principalmente marinhas.</p>
+    </div>
+    <div class="mini-card" style="text-align:left;">
+      <div style="font-size:1.5rem;margin-bottom:0.3rem;">💚</div>
+      <h5>Algas Verdes (Clorofíceas e Carofíceas)</h5>
+      <p>~17.250 espécies. Ancestrais diretos das plantas terrestres!</p>
+    </div>
+    <div class="mini-card" style="text-align:left;">
+      <div style="font-size:1.5rem;margin-bottom:0.3rem;">🌿</div>
+      <h5>Plantas Terrestres (Embriófitas)</h5>
+      <p>~330.000 espécies. O grupo mais diversificado!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ENDOSSIMBIOSE -->
+<div id="endossimbiose"></div>
+<div class="card card-blue fade-in">
+  <h3>🦠 A Origem do Cloroplasto: Endossimbiose Primária</h3>
+  <p>Esta é uma das histórias mais fascinantes da biologia! Como surgiu o cloroplasto? Aconteceu um evento único há bilhões de anos:</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <h5>Passo 1 — Uma célula engole uma cianobactéria</h5>
+      <p>Uma célula eucarionte primitiva realizou fagocitose (engoliu) de uma cianobactéria fotossintetizante — mas não a digeriu completamente! Isso é a <strong>fagocitose incompleta</strong>.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <h5>Passo 2 — Associação simbiótica estável</h5>
+      <p>As duas células passaram a viver juntas em simbiose: a cianobactéria fornecia energia (fotossíntese) e a célula hospedeira fornecia proteção e nutrientes.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <h5>Passo 3 — Perda da parede celular bacteriana</h5>
+      <p>A cianobactéria foi perdendo sua parede celular ao longo do tempo. Ficaram apenas <strong>duas membranas</strong>: a original da cianobactéria e a do vacúolo da célula hospedeira.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <h5>Passo 4 — Transferência de genes</h5>
+      <p>Muitos genes da cianobactéria foram transferidos para o núcleo da célula hospedeira. A cianobactéria virou definitivamente um <strong>cloroplasto</strong>!</p>
+    </div>
+  </div>
+
+  <div class="destaque destaque-azul">
+    <strong>🔑 Por que o cloroplasto tem DUAS membranas?</strong> Exatamente por isso! Uma é da própria cianobactéria e a outra é do vacúolo da célula que a engoliu. É a prova da endossimbiose!
+  </div>
+</div>
+
+<div class="diagram-container fade-in">
+  <h4>Diagrama: Teoria da Endossimbiose Primária</h4>
+  <svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto;">
+    <defs>
+      <marker id="d1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#555"/></marker>
+    </defs>
+
+    <!-- Célula hospedeira -->
+    <ellipse cx="120" cy="110" rx="90" ry="70" fill="#fff3e0" stroke="#e65c00" stroke-width="2"/>
+    <text x="120" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#e65c00" font-weight="700">Célula hospedeira</text>
+    <text x="120" y="60" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#888">(eucarionte sem cloroplasto)</text>
+    <!-- Núcleo -->
+    <ellipse cx="110" cy="115" rx="30" ry="22" fill="#ffe0b2" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="110" y="118" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#c0392b">Núcleo</text>
+    <!-- Cianobactéria livre -->
+    <ellipse cx="250" cy="110" rx="45" ry="30" fill="#c8ead8" stroke="#2d7a4f" stroke-width="2"/>
+    <text x="250" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10" fill="#2d7a4f" font-weight="700">Cianobactéria</text>
+    <text x="250" y="118" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#2d7a4f">(livre)</text>
+    <!-- linha de DNA -->
+    <path d="M 238 118 Q 250 128 262 118" stroke="#1a4731" stroke-width="1.5" fill="none"/>
+    <!-- Seta fagocitose -->
+    <line x1="297" y1="110" x2="340" y2="110" stroke="#555" stroke-width="2" marker-end="url(#d1)"/>
+    <text x="318" y="103" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">fagocitose</text>
+    <text x="318" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">incompleta</text>
+
+    <!-- Célula com cianobactéria internalizada -->
+    <ellipse cx="430" cy="110" rx="90" ry="70" fill="#fff3e0" stroke="#e65c00" stroke-width="2"/>
+    <text x="430" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#e65c00" font-weight="700">Simbiose</text>
+    <ellipse cx="415" cy="115" rx="28" ry="20" fill="#ffe0b2" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="415" y="118" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#c0392b">Núcleo</text>
+    <!-- Cianobactéria interna -->
+    <ellipse cx="460" cy="108" rx="32" ry="22" fill="#c8ead8" stroke="#2d7a4f" stroke-width="1.5"/>
+    <ellipse cx="460" cy="108" rx="26" ry="16" fill="#a5d6a7" stroke="#2d7a4f" stroke-width="1"/>
+    <text x="460" y="105" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#1a4731">Cianobact.</text>
+    <text x="460" y="116" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#1a4731">interna</text>
+
+    <!-- Seta evolução -->
+    <line x1="522" y1="110" x2="560" y2="110" stroke="#555" stroke-width="2" marker-end="url(#d1)"/>
+    <text x="540" y="103" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">evolução /</text>
+    <text x="540" y="127" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#555">integração</text>
+
+    <!-- Célula com cloroplasto -->
+    <ellipse cx="660" cy="110" rx="90" ry="70" fill="#fff3e0" stroke="#e65c00" stroke-width="2"/>
+    <text x="660" y="48" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#e65c00" font-weight="700">Archaeplastida!</text>
+    <ellipse cx="635" cy="118" rx="28" ry="20" fill="#ffe0b2" stroke="#e65c00" stroke-width="1.5"/>
+    <text x="635" y="121" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#c0392b">Núcleo</text>
+    <!-- Cloroplasto com 2 membranas -->
+    <ellipse cx="688" cy="110" rx="32" ry="22" fill="#a5d6a7" stroke="#1a4731" stroke-width="2.5"/>
+    <ellipse cx="688" cy="110" rx="24" ry="15" fill="#52b788" stroke="#1a4731" stroke-width="1.5"/>
+    <text x="688" y="108" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">Cloro-</text>
+    <text x="688" y="118" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">plasto</text>
+    <!-- Label 2 membranas -->
+    <text x="660" y="175" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#1a4731" font-weight="700">← 2 membranas (prova!)</text>
+    <!-- Transferência de genes -->
+    <path d="M 688 88 Q 688 65 635 60" stroke="#1a4731" stroke-width="1" stroke-dasharray="3,2" fill="none" marker-end="url(#d1)"/>
+    <text x="658" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#1a4731">genes →</text>
+  </svg>
+</div>
+
+<!-- LYNN MARGULIS -->
+<div class="card card-yellow fade-in">
+  <h3>👩‍🔬 Lynn Margulis e a Teoria Endossimbiôntica</h3>
+  <div class="grid2">
+    <div>
+      <p>A bióloga <strong>Lynn Margulis</strong> (1938–2011) foi quem propôs e defendeu a Teoria Endossimbiôntica, que explica a origem das mitocôndrias e dos cloroplastos.</p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#f9a825;box-shadow:0 0 0 2px #f9a825;"></div>
+          <h5>1968</h5>
+          <p>Publica a Teoria Endossimbiôntica, explicando a origem da mitocôndria</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#f9a825;box-shadow:0 0 0 2px #f9a825;"></div>
+          <h5>1999</h5>
+          <p>Recebe a "National Medal of Science" dos EUA</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:#f9a825;box-shadow:0 0 0 2px #f9a825;"></div>
+          <h5>2008</h5>
+          <p>Recebe a "Darwin-Wallace Medal" da Linnean Society</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="destaque destaque-amarelo">
+        <strong>💡 Curiosidade:</strong> Quando Margulis publicou sua teoria em 1968, a maioria dos cientistas rejeitou a ideia de que as mitocôndrias tinham origem bacteriana. Hoje é amplamente aceito como fato científico! Ela foi uma das maiores biólogas do século XX.
+      </div>
+      <div class="nota-ppt">
+        O PPT menciona Lynn Margulis no contexto da Teoria Endossimbiôntica. A teoria inicialmente focava na origem da mitocôndria, mas se estendeu para explicar também a origem do cloroplasto.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CIANELAS -->
+<div class="card card-green fade-in">
+  <h3>🔗 Cianelas — O Elo Evolutivo</h3>
+  <p>As <strong>Glaucófitas</strong> possuem plastídeos chamados <strong>cianelas</strong>, que são considerados <em>elos evolutivos</em> entre cianobactérias livres e cloroplastos modernos.</p>
+  <div class="grid2">
+    <div class="destaque destaque-verde">
+      <strong>Como um cloroplasto:</strong>
+      <ul style="padding-left:1.1rem;margin-top:0.4rem;font-size:0.88rem;">
+        <li>Realiza fotossíntese</li>
+        <li>Está dentro de uma célula eucarionte</li>
+        <li>Possui clorofila</li>
+      </ul>
+    </div>
+    <div class="destaque destaque-azul">
+      <strong>Como uma cianobactéria:</strong>
+      <ul style="padding-left:1.1rem;margin-top:0.4rem;font-size:0.88rem;">
+        <li>Mantém parede celular de <strong>peptidoglicano</strong></li>
+        <li>Mais autonomia genética</li>
+        <li>Estrutura mais primitiva</li>
+      </ul>
+    </div>
+  </div>
+  <div class="analogia">
+    A cianela é como um "meio-caminho": nem é mais uma bactéria livre, mas ainda não virou um cloroplasto completo. É como ver um momento da evolução "congelado"!
+  </div>
+</div>
+
+<!-- CELULOSE E AMIDO -->
+<div class="card card-orange fade-in">
+  <h3>🧱 Celulose e Amido — As Marcas do Archaeplastida</h3>
+  <p>Todos os Archaeplastida compartilham duas características bioquímicas fundamentais:</p>
+  <div class="grid2">
+    <div style="background:#fff3e0;border-radius:12px;padding:1.2rem;border:1px solid #ffcc80;">
+      <h4 style="color:#e65c00;margin-top:0;">🧱 CELULOSE</h4>
+      <ul style="font-size:0.9rem;padding-left:1.1rem;">
+        <li>Polissacarídeo de cadeia longa</li>
+        <li>Monômero: <strong>glicose</strong></li>
+        <li>Insolúvel em água</li>
+        <li>Forma a <strong>parede celular</strong></li>
+        <li>Dá rigidez e proteção à célula</li>
+      </ul>
+    </div>
+    <div style="background:#edf7f1;border-radius:12px;padding:1.2rem;border:1px solid #c8ead8;">
+      <h4 style="color:#2d7a4f;margin-top:0;">🌾 AMIDO</h4>
+      <ul style="font-size:0.9rem;padding-left:1.1rem;">
+        <li>Polissacarídeo de cadeia longa</li>
+        <li>Monômero: <strong>glicose</strong></li>
+        <li>Insolúvel em água</li>
+        <li><strong>Reserva de energia</strong> (glicose guardada)</li>
+        <li>Acumulado nos plastos</li>
+      </ul>
+    </div>
+  </div>
+  <div class="destaque destaque-laranja">
+    <strong>🔑 Macete:</strong> Tanto celulose quanto amido são feitos de glicose — mas com ligações diferentes! O amido você digere (pão, arroz, batata). A celulose, não (é a fibra vegetal). Os dois são <strong>insolúveis em água</strong>.
+  </div>
+  <div class="nota-ppt">
+    O PPT classifica ambos como "polissacarídeos de cadeia longa, monômeros de glicose, insolúveis em água". Isso é correto. A diferença estrutural entre os dois (ligações α e β) não estava no PPT — é conteúdo extra para compreensão.
+  </div>
+</div>
+
+<!-- GRUPOS DO ARCHAEPLASTIDA -->
+<div id="grupos"></div>
+<div class="card fade-in">
+  <h3>🔬 Os Grupos do Archaeplastida — Detalhado</h3>
+  <p>O PPT apresenta os grupos progressivamente, mostrando como as características evoluem. Veja a tabela completa:</p>
+  <div style="overflow-x:auto;">
+    <table>
+      <tr>
+        <th>Grupo</th>
+        <th>Nº de espécies</th>
+        <th>Clorofilas</th>
+        <th>Plastídeo</th>
+        <th>Habitat</th>
+      </tr>
+      <tr>
+        <td><strong>Glaucófitas</strong></td>
+        <td>~25</td>
+        <td>clorofila a</td>
+        <td><strong>Cianela</strong> (primitivo!)</td>
+        <td>Água doce</td>
+      </tr>
+      <tr>
+        <td><strong>Rodofíceas</strong> (algas vermelhas)</td>
+        <td>~6.000</td>
+        <td>clorofilas a e d</td>
+        <td>Cloroplasto</td>
+        <td>Principalmente marinho</td>
+      </tr>
+      <tr>
+        <td><strong>Clorofíceas</strong> (algas verdes)</td>
+        <td>~17.000</td>
+        <td>clorofilas a e b</td>
+        <td>Cloroplasto</td>
+        <td>Água doce e terrestre</td>
+      </tr>
+      <tr>
+        <td><strong>Carofíceas</strong> (algas verdes)</td>
+        <td>~250</td>
+        <td>clorofilas a e b</td>
+        <td>Cloroplasto</td>
+        <td>Água doce</td>
+      </tr>
+      <tr>
+        <td><strong>Embriófitas</strong> (plantas terrestres)</td>
+        <td>~330.000</td>
+        <td>clorofilas a e b</td>
+        <td>Cloroplasto</td>
+        <td>Terrestre (principalmente)</td>
+      </tr>
+    </table>
+  </div>
+  <div class="destaque destaque-verde">
+    <strong>🔑 Por que algas vermelhas são vermelhas se têm clorofila?</strong> Elas possuem pigmentos acessórios chamados ficobilinas (ficoeritrina e ficocianina) que mascaram a cor verde da clorofila e dão a coloração vermelha/rosada. Esses pigmentos absorvem comprimentos de onda que penetram em águas mais profundas.
+  </div>
+</div>
+
+<!-- CARACTERÍSTICAS DO GRUPO -->
+<div class="card card-green fade-in">
+  <h3>✅ Características Gerais do Archaeplastida</h3>
+  <p>Todos os membros do grupo compartilham:</p>
+  <div class="grid2">
+    <ul style="padding-left:1.2rem;font-size:0.92rem;line-height:2;">
+      <li><strong>Eucariontes</strong> (núcleo definido)</li>
+      <li>Cloroplasto originado em <strong>simbiose primária</strong></li>
+      <li>Cloroplasto com <strong>duas membranas</strong></li>
+      <li>Possuem <strong>clorofila "a"</strong></li>
+      <li>Parede celular de <strong>celulose</strong></li>
+    </ul>
+    <ul style="padding-left:1.2rem;font-size:0.92rem;line-height:2;">
+      <li>Reserva de energia em <strong>amido</strong></li>
+      <li>Divisão celular <strong>acêntrica</strong> (sem centríolo)</li>
+      <li>Divisão celular <strong>anastral</strong> (sem fibras do áster)</li>
+      <li>Gametas <strong>biflagelados</strong></li>
+      <li>Estudos de DNA confirmam <strong>origem monofilética</strong></li>
+    </ul>
+  </div>
+  <div class="nota-ppt">
+    <strong>Divisão acêntrica e anastral</strong> (não estava detalhado no PPT): na divisão celular animal, os centríolos organizam o fuso mitótico, formando fibras do áster irradiando como estrelas. Nos Archaeplastida, isso não existe — o fuso se forma mesmo sem centríolos, de forma diferente.
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ================================================================
+     AULA 06 — AGRUPAMENTOS
+     ================================================================ -->
+<div id="aula06" class="aula-header fade-in">
+  <div class="aula-num">06</div>
+  <div>
+    <h2>Agrupamentos do Archaeplastida</h2>
+    <p>A grande árvore filogenética das plantas — do ancestral comum às flores</p>
+  </div>
+</div>
+
+<div class="card card-green fade-in">
+  <h3>🌳 A Grande Árvore — Entendendo a Hierarquia</h3>
+  <p>O PPT apresenta uma <strong>árvore cladística</strong> que mostra como os grupos de plantas se relacionam evolutivamente. Cada "nível" da árvore adiciona uma nova característica. Vamos construir isso passo a passo!</p>
+  <div class="analogia">
+    Pense nessa árvore como uma série de "upgrades" evolutivos. Cada grupo ancestral recebe um upgrade e passa a ser um grupo mais derivado (mais evoluído). Vamos ver os upgrades um a um!
+  </div>
+</div>
+
+<!-- ÁRVORE FILOGENÉTICA VISUAL -->
+<div id="arvore"></div>
+<div class="diagram-container fade-in">
+  <h4>Árvore Filogenética do Archaeplastida (Cladograma)</h4>
+  <svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto;">
+    <!-- Background bands -->
+    <rect x="0" y="0" width="760" height="520" fill="#f8fdf9" rx="8"/>
+
+    <!-- Grupos nas extremidades (folhas) -->
+    <!-- Rodofíceas -->
+    <rect x="570" y="468" width="175" height="28" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="657" y="487" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#c0392b" font-weight="700">🔴 Rodofíceas (algas vermelhas)</text>
+
+    <!-- Glaucófitas -->
+    <rect x="570" y="430" width="175" height="28" rx="6" fill="#e3f0ff" stroke="#1565c0" stroke-width="1.5"/>
+    <text x="657" y="449" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#1565c0" font-weight="700">🔵 Glaucófitas</text>
+
+    <!-- Clorofíceas -->
+    <rect x="570" y="385" width="175" height="28" rx="6" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="657" y="404" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#2d7a4f" font-weight="700">💚 Clorofíceas (algas verdes)</text>
+
+    <!-- Carofíceas -->
+    <rect x="570" y="347" width="175" height="28" rx="6" fill="#edf7f1" stroke="#2d7a4f" stroke-width="1.5"/>
+    <text x="657" y="366" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#2d7a4f" font-weight="700">🌿 Carofíceas (algas verdes)</text>
+
+    <!-- Briófitas -->
+    <rect x="570" y="303" width="175" height="28" rx="6" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+    <text x="657" y="322" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#555" font-weight="700">🪨 "Briófitas"</text>
+
+    <!-- Pteridófitas -->
+    <rect x="570" y="265" width="175" height="28" rx="6" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+    <text x="657" y="284" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#555" font-weight="700">🌾 "Pteridófitas"</text>
+
+    <!-- Gimnospermas -->
+    <rect x="570" y="220" width="175" height="28" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+    <text x="657" y="239" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#b7770d" font-weight="700">🌲 "Gimnospermas"</text>
+
+    <!-- Angiospermas -->
+    <rect x="570" y="180" width="175" height="28" rx="6" fill="#fce4ec" stroke="#e91e63" stroke-width="1.5"/>
+    <text x="657" y="199" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#c2185b" font-weight="700">🌸 Angiospermas</text>
+
+    <!-- LINHAS DA ÁRVORE -->
+    <!-- Tronco principal -->
+    <line x1="60" y1="450" x2="60" y2="195" stroke="#1a4731" stroke-width="3"/>
+    <!-- Ramificação Rodofíceas e Glaucófitas fora de Viridiplantae -->
+    <line x1="60" y1="450" x2="570" y2="450" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <line x1="60" y1="430" x2="570" y2="430" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+    <!-- Nó Viridiplantae (clorofilas a e b) -->
+    <line x1="60" y1="390" x2="130" y2="390" stroke="#1a4731" stroke-width="2"/>
+    <line x1="130" y1="390" x2="130" y2="195" stroke="#1a4731" stroke-width="2"/>
+    <!-- Clorofíceas -->
+    <line x1="130" y1="390" x2="570" y2="390" stroke="#2d7a4f" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <!-- Carofíceas -->
+    <line x1="130" y1="360" x2="570" y2="360" stroke="#2d7a4f" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+    <!-- Nó Embriófitas (embrião multicelular) -->
+    <line x1="130" y1="320" x2="200" y2="320" stroke="#1a4731" stroke-width="2"/>
+    <line x1="200" y1="320" x2="200" y2="195" stroke="#1a4731" stroke-width="2"/>
+    <!-- Briófitas -->
+    <line x1="200" y1="318" x2="570" y2="318" stroke="#888" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+    <!-- Nó Traqueófitas (vasos condutores) -->
+    <line x1="200" y1="280" x2="280" y2="280" stroke="#1a4731" stroke-width="2"/>
+    <line x1="280" y1="280" x2="280" y2="195" stroke="#1a4731" stroke-width="2"/>
+    <!-- Pteridófitas -->
+    <line x1="280" y1="278" x2="570" y2="278" stroke="#888" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+    <!-- Nó Espermatófitas (sementes) -->
+    <line x1="280" y1="235" x2="360" y2="235" stroke="#1a4731" stroke-width="2"/>
+    <line x1="360" y1="235" x2="360" y2="195" stroke="#1a4731" stroke-width="2"/>
+    <!-- Gimnospermas -->
+    <line x1="360" y1="234" x2="570" y2="234" stroke="#f9a825" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+    <!-- Nó Antófitas/Angiospermas (flor) -->
+    <line x1="360" y1="195" x2="570" y2="195" stroke="#e91e63" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+    <!-- PONTOS NOS NÓS -->
+    <circle cx="60" cy="450" r="5" fill="#c0392b"/>
+    <circle cx="60" cy="430" r="5" fill="#1565c0"/>
+    <circle cx="60" cy="390" r="7" fill="#1a4731"/>
+    <circle cx="60" cy="320" r="5" fill="#2d7a4f"/>
+    <circle cx="130" cy="390" r="7" fill="#1a4731"/>
+    <circle cx="130" cy="320" r="5" fill="#2d7a4f"/>
+    <circle cx="130" cy="360" r="5" fill="#2d7a4f"/>
+    <circle cx="200" cy="280" r="7" fill="#1a4731"/>
+    <circle cx="280" cy="235" r="7" fill="#1a4731"/>
+    <circle cx="360" cy="195" r="7" fill="#1a4731"/>
+
+    <!-- LABELS DOS NÓS -->
+    <!-- Archaeplastida -->
+    <rect x="5" y="400" width="50" height="40" rx="5" fill="#1a4731"/>
+    <text x="30" y="416" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">ARCHAE-</text>
+    <text x="30" y="427" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">PLASTIDA</text>
+    <text x="30" y="438" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#a8d8be">endossimbiose</text>
+
+    <!-- Viridiplantae -->
+    <rect x="65" y="375" width="60" height="30" rx="5" fill="#2d7a4f"/>
+    <text x="95" y="388" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">VIRIDIPLANTAE</text>
+    <text x="95" y="399" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#a8d8be">clorofilas a+b</text>
+
+    <!-- Embriófitas -->
+    <rect x="135" y="305" width="60" height="30" rx="5" fill="#52b788"/>
+    <text x="165" y="318" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">EMBRIÓFITAS</text>
+    <text x="165" y="329" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#eee">embrião multicel.</text>
+
+    <!-- Traqueófitas -->
+    <rect x="205" y="260" width="70" height="30" rx="5" fill="#1565c0"/>
+    <text x="240" y="273" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">TRAQUEÓFITAS</text>
+    <text x="240" y="284" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#cce">vasos condutores</text>
+
+    <!-- Espermatófitas -->
+    <rect x="285" y="215" width="70" height="30" rx="5" fill="#e65c00"/>
+    <text x="320" y="228" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">ESPERMATÓFITAS</text>
+    <text x="320" y="239" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#ffe">sementes</text>
+
+    <!-- Antófitas -->
+    <rect x="365" y="175" width="60" height="30" rx="5" fill="#e91e63"/>
+    <text x="395" y="188" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#fff" font-weight="700">ANTÓFITAS</text>
+    <text x="395" y="199" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="#fce">flores e frutos</text>
+
+    <!-- LEGENDA TOP -->
+    <text x="380" y="30" text-anchor="middle" font-family="Lora,serif" font-size="14" fill="#1a4731" font-weight="700">Cada nível = novo "upgrade" evolutivo</text>
+    <line x1="300" y1="50" x2="560" y2="50" stroke="#1a4731" stroke-width="2"/>
+    <text x="300" y="65" font-family="DM Sans,sans-serif" font-size="10" fill="#555">--- = grupo incluído no clado</text>
+    <text x="300" y="82" font-family="DM Sans,sans-serif" font-size="10" fill="#888">🌳 Lê-se da esquerda (ancestral) para a direita (derivado)</text>
+  </svg>
+</div>
+
+<!-- OS AGRUPAMENTOS UM A UM -->
+<div class="card card-green fade-in">
+  <h3>🔍 Os Agrupamentos, Um a Um</h3>
+
+  <h4>① Archaeplastida</h4>
+  <p>O grupo mais abrangente. Inclui <strong>todos</strong> os descendentes do ancestral que fez endossimbiose primária com cianobactéria. Membros: Glaucófitas, Rodofíceas, Clorofíceas, Carofíceas e Embriófitas.</p>
+
+  <h4>② Viridiplantae — "Plantas Verdes"</h4>
+  <p>Subgrupo do Archaeplastida que possui <strong>clorofilas a E b</strong> (as Rodofíceas e Glaucófitas ficam fora). Inclui: Clorofíceas, Carofíceas e Plantas terrestres.</p>
+  <div class="destaque destaque-verde">
+    <strong>Por que "verdes"?</strong> Clorofila b é uma clorofila acessória que absorve principalmente a faixa azul-verde do espectro. A combinação de clorofilas a+b dá a cor verde típica das plantas que conhecemos.
+  </div>
+
+  <h4>③ Embriófitas — Plantas Terrestres</h4>
+  <p>Subgrupo das Viridiplantae que forma <strong>embrião multicelular</strong> que se desenvolve à custa do organismo materno. São as plantas terrestres! Têm ciclo diplobionte heteromórfico com meiose espórica.</p>
+
+  <h4>④ Traqueófitas</h4>
+  <p>Embriófitas portadoras de <strong>vasos condutores de seiva</strong>: xilema (seiva bruta) e floema (seiva elaborada). Isso permite que a planta seja grande e transporte água e nutrientes por distâncias longas. As briófitas ficam fora deste grupo.</p>
+  <div class="grid2">
+    <div class="destaque destaque-azul">
+      <strong>Xilema:</strong> conduz seiva bruta (água + sais minerais) das raízes para as folhas. Células mortas com paredes lignificadas.
+    </div>
+    <div class="destaque destaque-verde">
+      <strong>Floema:</strong> conduz seiva elaborada (açúcares produzidos na fotossíntese) das folhas para o resto da planta. Células vivas.
+    </div>
+  </div>
+  <div class="nota-ppt">
+    O conteúdo de xilema e floema não estava detalhado no PPT — é extra para compreensão do que são os "vasos condutores de seiva".
+  </div>
+
+  <h4>⑤ Espermatófitas — Plantas com Semente</h4>
+  <p>Traqueófitas que produzem <strong>sementes</strong>. A semente é uma estrutura protetora que contém o embrião + reserva nutritiva, permitindo sobreviver a condições adversas. As pteridófitas ficam fora.</p>
+
+  <h4>⑥ Antófitas — Plantas com Flor</h4>
+  <p>Espermatófitas que produzem <strong>flores e frutos</strong>. Corresponde às <strong>Angiospermas</strong>. As gimnospermas ficam fora.</p>
+</div>
+
+<!-- OS GRUPOS TRADICIONAIS -->
+<div class="card card-yellow fade-in">
+  <h3>📚 Os Grupos "Tradicionais" (dos livros didáticos)</h3>
+  <p>O PPT explica que existem divisões <em>tradicionais</em> que ainda aparecem no Ensino Médio:</p>
+  <div class="grid2">
+    <div style="background:#f5f5f5;border-radius:12px;padding:1.2rem;border:1px solid #ddd;">
+      <h4 style="color:#555;margin-top:0;">🪨 "Briófitas"</h4>
+      <ul style="font-size:0.88rem;padding-left:1.1rem;">
+        <li>Briophyta (musgos)</li>
+        <li>Anthocerophyta (antóceros)</li>
+        <li>Marchantiophyta (hepáticas)</li>
+        <li><strong>Sem vasos condutores</strong></li>
+        <li>Pequenas, úmidas</li>
+        <li>Gametófito dominante</li>
+      </ul>
+    </div>
+    <div style="background:#f5f5f5;border-radius:12px;padding:1.2rem;border:1px solid #ddd;">
+      <h4 style="color:#555;margin-top:0;">🌾 "Pteridófitas"</h4>
+      <ul style="font-size:0.88rem;padding-left:1.1rem;">
+        <li>Lycophyta (licopódios, selaginelas)</li>
+        <li>Monilophyta (samambaias, avencas)</li>
+        <li><strong>Com vasos condutores</strong></li>
+        <li><strong>Sem sementes</strong></li>
+        <li>Reprodução por esporos</li>
+      </ul>
+    </div>
+    <div style="background:#fff8e1;border-radius:12px;padding:1.2rem;border:1px solid #ffe082;">
+      <h4 style="color:#b7770d;margin-top:0;">🌲 "Gimnospermas"</h4>
+      <ul style="font-size:0.88rem;padding-left:1.1rem;">
+        <li>Cycadophyta (cicadáceas)</li>
+        <li>Ginkgophyta (ginkgo)</li>
+        <li>Coniferophyta (pinheiros, sequoias)</li>
+        <li>Gnetophyta</li>
+        <li><strong>Com sementes NUAs</strong> (sem fruto)</li>
+        <li><strong>Sem flores</strong></li>
+      </ul>
+    </div>
+    <div style="background:#fce4ec;border-radius:12px;padding:1.2rem;border:1px solid #f48fb1;">
+      <h4 style="color:#c2185b;margin-top:0;">🌸 Angiospermas</h4>
+      <ul style="font-size:0.88rem;padding-left:1.1rem;">
+        <li><strong>Com flores e frutos</strong></li>
+        <li>Sementes envoltas em fruto</li>
+        <li>~330.000 espécies</li>
+        <li>Dicotiledôneas e Monocotiledôneas</li>
+        <li>Grupo mais diversificado!</li>
+      </ul>
+    </div>
+  </div>
+  <div class="nota-ppt">
+    As aspas em "Briófitas", "Pteridófitas" e "Gimnospermas" são propositais: esses grupos são <strong>parafiléticos</strong> (não incluem todos os descendentes de um ancestral comum), por isso a classificação moderna prefere os termos sem aspas dos clados filogenéticos.
+  </div>
+</div>
+
+<!-- CRIPTÓGAMAS E FANERÓGAMAS -->
+<div class="card card-red fade-in">
+  <h3>🔒 Criptógamas × Fanerógamas — Uma Divisão Clássica</h3>
+  <div class="grid2">
+    <div style="background:#fdecea;border-radius:12px;padding:1.2rem;border:1px solid #ef9a9a;">
+      <h4 style="color:#c0392b;margin-top:0;">🔒 CRIPTÓGAMAS</h4>
+      <p style="font-size:0.88rem;"><em>Crypto</em> = escondido | <em>gamos</em> = casamento/reprodução</p>
+      <p style="font-size:0.88rem;"><strong>SEM</strong> estruturas reprodutivas visíveis a olho nu</p>
+      <p style="font-size:0.88rem;">Incluem: Algas, "Briófitas" e "Pteridófitas"</p>
+      <div class="destaque destaque-vermelho" style="margin-top:0.5rem;">
+        Não formam flores, frutos ou sementes visíveis
+      </div>
+    </div>
+    <div style="background:#edf7f1;border-radius:12px;padding:1.2rem;border:1px solid #c8ead8;">
+      <h4 style="color:#2d7a4f;margin-top:0;">👁️ FANERÓGAMAS</h4>
+      <p style="font-size:0.88rem;"><em>Phanero</em> = visível | <em>gamos</em> = casamento/reprodução</p>
+      <p style="font-size:0.88rem;"><strong>COM</strong> estruturas reprodutivas visíveis a olho nu</p>
+      <p style="font-size:0.88rem;">Incluem: "Gimnospermas" e Angiospermas</p>
+      <div class="destaque destaque-verde" style="margin-top:0.5rem;">
+        Formam flores (visíveis) e/ou sementes/frutos conspícuos
+      </div>
+    </div>
+  </div>
+  <div class="analogia">
+    <strong>Criptógamas</strong> = se reproduzem "às escondidas" (você não vê a flor). <strong>Fanerógamas</strong> = se reproduzem "na cara dura" (você vê claramente as flores e frutos!).
+  </div>
+</div>
+
+<!-- TABELA FINAL DOS AGRUPAMENTOS -->
+<div class="card fade-in">
+  <h3>📋 Tabela Geral dos Agrupamentos</h3>
+  <div style="overflow-x:auto;">
+    <table>
+      <tr>
+        <th>Agrupamento</th>
+        <th>Característica-chave</th>
+        <th>Inclui</th>
+        <th>Exclui</th>
+      </tr>
+      <tr>
+        <td><strong>Archaeplastida</strong></td>
+        <td>Endossimbiose primária</td>
+        <td>Todos (algas + plantas)</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Viridiplantae</strong></td>
+        <td>Clorofilas a + b</td>
+        <td>Algas verdes + plantas</td>
+        <td>Glaucófitas, Rodofíceas</td>
+      </tr>
+      <tr>
+        <td><strong>Embriófitas</strong></td>
+        <td>Embrião multicelular</td>
+        <td>Todas as plantas terrestres</td>
+        <td>Todas as algas</td>
+      </tr>
+      <tr>
+        <td><strong>Traqueófitas</strong></td>
+        <td>Vasos condutores (xilema + floema)</td>
+        <td>Pteridófitas + sementes</td>
+        <td>Briófitas</td>
+      </tr>
+      <tr>
+        <td><strong>Espermatófitas</strong></td>
+        <td>Sementes</td>
+        <td>Gimnospermas + Angiospermas</td>
+        <td>Briófitas, Pteridófitas</td>
+      </tr>
+      <tr>
+        <td><strong>Antófitas</strong></td>
+        <td>Flores e frutos</td>
+        <td>Angiospermas</td>
+        <td>Tudo acima, exceto Angiospermas</td>
+      </tr>
+      <tr>
+        <td><strong>Criptógamas</strong></td>
+        <td>Sem estruturas reprodutivas visíveis</td>
+        <td>Algas, briófitas, pteridófitas</td>
+        <td>Plantas com semente</td>
+      </tr>
+      <tr>
+        <td><strong>Fanerógamas</strong></td>
+        <td>Com estruturas reprodutivas visíveis</td>
+        <td>Gimnospermas + Angiospermas</td>
+        <td>Criptógamas</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- QUIZ -->
+<div id="quiz" class="quiz fade-in">
+  <h3>🧠 Quiz — Teste seus conhecimentos!</h3>
+
+  <div class="quiz-item">
+    <div class="quiz-question">1. Um fungo realiza meiose logo após a fecundação, gerando esporos haploides. Que tipo de ciclo é esse?</div>
+    <div class="quiz-options">
+      <div class="quiz-opt" onclick="responder(this,'A','A')">A) Haplobionte Haplôntico (Haplonte)</div>
+      <div class="quiz-opt" onclick="responder(this,'B','A')">B) Haplobionte Diplonte</div>
+      <div class="quiz-opt" onclick="responder(this,'C','A')">C) Diplobionte</div>
+      <div class="quiz-opt" onclick="responder(this,'D','A')">D) Ciclo Antofítico</div>
+    </div>
+    <div class="quiz-feedback">A meiose logo após a fecundação = meiose zigótica = Ciclo Haplobionte Haplôntico! O zigoto (2n) existe por pouco tempo e sofre meiose imediatamente.</div>
+  </div>
+
+  <div class="quiz-item" style="margin-top:1rem;">
+    <div class="quiz-question">2. O cloroplasto dos Archaeplastida possui DUAS membranas. Por que?</div>
+    <div class="quiz-options">
+      <div class="quiz-opt" onclick="responder(this,'A','B')">A) Porque os plastídeos sempre têm duas membranas por razões físicas</div>
+      <div class="quiz-opt" onclick="responder(this,'B','B')">B) Uma é da cianobactéria original e a outra é do vacúolo da célula que a engoliu</div>
+      <div class="quiz-opt" onclick="responder(this,'C','B')">C) Porque ocorreu endossimbiose secundária</div>
+      <div class="quiz-opt" onclick="responder(this,'D','B')">D) Porque as cianelas perderam sua parede celular</div>
+    </div>
+    <div class="quiz-feedback">Correto! Na endossimbiose primária, a cianobactéria foi engolida (1ª membrana = da cianobactéria) e ficou dentro de um vacúolo (2ª membrana = do vacúolo). As duas membranas são a "prova" da endossimbiose!</div>
+  </div>
+
+  <div class="quiz-item" style="margin-top:1rem;">
+    <div class="quiz-question">3. Uma planta tem vasos condutores, forma sementes, mas NÃO produz flores nem frutos. A que grupo ela pertence?</div>
+    <div class="quiz-options">
+      <div class="quiz-opt" onclick="responder(this,'A','C')">A) Briófitas</div>
+      <div class="quiz-opt" onclick="responder(this,'B','C')">B) Pteridófitas</div>
+      <div class="quiz-opt" onclick="responder(this,'C','C')">C) Gimnospermas</div>
+      <div class="quiz-opt" onclick="responder(this,'D','C')">D) Angiospermas</div>
+    </div>
+    <div class="quiz-feedback">Gimnospermas! Vasos condutores ✓ + Sementes ✓ + Sem flores/frutos ✓. "Gimno" = nua: a semente fica exposta (sem fruto envolvendo). Ex.: pinheiros!</div>
+  </div>
+
+  <div class="quiz-item" style="margin-top:1rem;">
+    <div class="quiz-question">4. Qual das opções abaixo NÃO é uma característica dos Archaeplastida?</div>
+    <div class="quiz-options">
+      <div class="quiz-opt" onclick="responder(this,'A','D')">A) Parede celular de celulose</div>
+      <div class="quiz-opt" onclick="responder(this,'B','D')">B) Reservas de amido</div>
+      <div class="quiz-opt" onclick="responder(this,'C','D')">C) Cloroplasto de endossimbiose primária</div>
+      <div class="quiz-opt" onclick="responder(this,'D','D')">D) Divisão celular com centríolos e fibras do áster</div>
+    </div>
+    <div class="quiz-feedback">A divisão com centríolos e fibras do áster é dos ANIMAIS! Os Archaeplastida têm divisão acêntrica (sem centríolo) e anastral (sem fibras do áster).</div>
+  </div>
+
+  <div class="quiz-item" style="margin-top:1rem;">
+    <div class="quiz-question">5. No ciclo diplobionte, o esporófito produz esporos por meio de meiose espórica. Esses esporos são...</div>
+    <div class="quiz-options">
+      <div class="quiz-opt" onclick="responder(this,'A','A')">A) Haploides (n) — darão origem ao gametófito</div>
+      <div class="quiz-opt" onclick="responder(this,'B','A')">B) Diploides (2n) — darão origem ao esporófito filho</div>
+      <div class="quiz-opt" onclick="responder(this,'C','A')">C) Haploides (n) — darão origem diretamente a gametas</div>
+      <div class="quiz-opt" onclick="responder(this,'D','A')">D) Diploides (2n) — darão origem ao gametófito</div>
+    </div>
+    <div class="quiz-feedback">Os esporos são haploides (n) — a meiose espórica divide o 2n em n. Depois, os esporos se dividem por MITOSE para formar o gametófito (haploide). O gametófito então produz gametas, também por mitose.</div>
+  </div>
+</div>
+
+<!-- RESUMO FINAL -->
+<div class="resumo-final fade-in">
+  <h2>🌿 Resumo Completo — As 3 Aulas</h2>
+
+  <p style="opacity:0.8;margin-bottom:1.2rem;font-size:0.92rem;">Tudo que você precisa saber:</p>
+
+  <div class="resumo-item">
+    <div class="resumo-num">1</div>
+    <p><strong>Ciclo Haplobionte Haplôntico:</strong> organismo vive como haploide (n). Meiose zigótica logo após a fecundação. Ex.: fungos.</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">2</div>
+    <p><strong>Ciclo Haplobionte Diplonte:</strong> organismo vive como diploide (2n). Meiose gamética para produzir gametas. Ex.: animais.</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">3</div>
+    <p><strong>Ciclo Diplobionte:</strong> alternância entre esporófito (2n) e gametófito (n). Meiose espórica. Ex.: plantas.</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">4</div>
+    <p><strong>Archaeplastida:</strong> grupo monofilético com cloroplasto de endossimbiose primária (2 membranas), parede de celulose, reservas de amido, divisão acêntrica e anastral.</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">5</div>
+    <p><strong>Endossimbiose primária:</strong> fagocitose incompleta de cianobactéria → cloroplasto. Lynn Margulis, 1968. Cianelas = elo evolutivo nas Glaucófitas.</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">6</div>
+    <p><strong>Grupos:</strong> Archaeplastida → Viridiplantae (clorofila b) → Embriófitas (embrião) → Traqueófitas (vasos) → Espermatófitas (semente) → Antófitas (flor).</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">7</div>
+    <p><strong>Grupos tradicionais:</strong> "Briófitas" (sem vasos), "Pteridófitas" (vasos, sem semente), "Gimnospermas" (semente nua), Angiospermas (flor + fruto).</p>
+  </div>
+  <div class="resumo-item">
+    <div class="resumo-num">8</div>
+    <p><strong>Criptógamas × Fanerógamas:</strong> sem estruturas reprodutivas visíveis (algas, briófitas, pteridófitas) vs. com estruturas visíveis (gimnospermas, angiospermas).</p>
+  </div>
+</div>
+
+</main>
+
+<footer style="background:var(--verde-escuro);color:rgba(255,255,255,0.6);text-align:center;padding:1.5rem;font-size:0.82rem;">
+  Aulas 04, 05 e 06 — Biodiversidade · Professoras Vânia e Croti · 2º ano do Ensino Médio
+</footer>
+
+<script>
+  // Quiz
+  function responder(el, escolhida, correta) {
+    const container = el.closest('.quiz-item');
+    if (container.classList.contains('respondida')) return;
+    container.classList.add('respondida');
+    const opts = container.querySelectorAll('.quiz-opt');
+    opts.forEach(o => {
+      const letra = o.textContent.trim()[0];
+      if (letra === correta) o.classList.add('correct-ans');
+      else if (letra === escolhida) o.classList.add('wrong-ans');
+      o.style.pointerEvents = 'none';
+    });
+    const fb = container.querySelector('.quiz-feedback');
+    fb.classList.add('show');
+    if (escolhida === correta) {
+      fb.classList.add('ok');
+      fb.innerHTML = '✅ ' + fb.innerHTML;
+    } else {
+      fb.classList.add('nok');
+      fb.innerHTML = '❌ ' + fb.innerHTML;
+    }
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
